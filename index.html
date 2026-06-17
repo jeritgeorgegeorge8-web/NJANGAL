@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenetrix | BCA 2025 - 2029 | Marian College Kuttikkanam</title>
+  <meta name="description" content="Official website of Zenetrix - BCA Batch 2025 - 2029 of Marian College Kuttikkanam (Autonomous). Explore our gallery, student directory, faculty info, and achievements.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts (Outfit & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Firebase App SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <!-- Firebase Firestore SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Custom CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Animated Particles Wrapper -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Audio Player Welcome Banner Modal (Browser Autoplay Compatibility) -->
+  <div id="audio-welcome-modal" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-logo">
+        <img src="beenitha.jpeg" alt="Zenetrix Logo" class="welcome-logo-img">
+        <span>ZENETRIX</span>
+      </div>
+      <h2>Welcome to Zenetrix Portal</h2>
+      <p>BCA Batch 2025 - 2029 | Marian College Kuttikkanam (Autonomous)</p>
+      <p class="sub-text">Would you like to enable the ambient background track for an immersive experience?</p>
+      <div class="welcome-btns">
+        <button id="btn-enter-sound" class="btn-primary">
+          <i class="fa-solid fa-volume-high"></i> Yes, Sound On
+        </button>
+        <button id="btn-enter-silent" class="btn-secondary">
+          <i class="fa-solid fa-volume-xmark"></i> Enter Silent
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <img src="beenitha.jpeg" alt="Zenetrix Logo" class="header-logo-img">
+        <span class="gradient-text">ZENETRIX</span>
+        <span class="batch-badge">25-29</span>
+      </a>
+      
+      <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about-marian" class="nav-link">Why Marian</a>
+        <a href="#bca-specialities" class="nav-link">BCA Specialities</a>
+        <a href="#students" class="nav-link">Students</a>
+        <a href="#faculty" class="nav-link">Faculty</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+      </nav>
+
+      <!-- Music Controller Header Widget -->
+      <div class="header-controls">
+        <button id="admin-mode-btn" class="admin-widget-btn" title="Toggle Admin Panel">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+        <button id="header-music-btn" class="music-widget-btn paused" title="Mute/Unmute Music">
+          <div class="sound-wave">
+            <span class="stroke"></span>
+            <span class="stroke"></span>
+            <span class="stroke"></span>
+            <span class="stroke"></span>
+          </div>
+          <i class="fa-solid fa-music"></i>
+        </button>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Landing Section -->
+  <section id="home" class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-tag">2nd Year BCA Batch</div>
+        <h1 class="hero-title">Welcome to the Era of <span class="gradient-text">Zenetrix</span></h1>
+        <p class="hero-subtitle">Innovators, programmers, and critical thinkers shaping the future of computer applications. Marian College Kuttikkanam (Autonomous), Batch of 2025 - 2029.</p>
+        <div class="hero-actions">
+          <a href="#students" class="btn-primary">Meet The Students</a>
+          <a href="https://www.instagram.com/zenetrix_/" target="_blank" class="btn-secondary btn-instagram">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href="https://www.mariancollege.org" target="_blank" class="btn-secondary">
+            Marian Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Interactive Hero Image Card -->
+      <div class="hero-visual">
+        <div class="glass-card visual-card">
+          <div class="card-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="visual-content">
+            <pre><code><span class="keyword">const</span> classZenetrix = {
+  department: <span class="string">"BCA"</span>,
+  institution: <span class="string">"Marian College Kuttikkanam"</span>,
+  batchYear: <span class="string">"2025-2029"</span>,
+  status: <span class="string">"Active & Innovating"</span>,
+  skills: [
+    <span class="string">"Web Development"</span>,
+    <span class="string">"Data Science"</span>,
+    <span class="string">"Cloud Architecture"</span>
+  ],
+  strength: <span class="number">60</span>
+};
+
+console.log(classZenetrix.status);
+<span class="comment">// Output: Active & Innovating</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <a href="#about-marian"><i class="fa-solid fa-chevron-down"></i></a>
+    </div>
+  </section>
+
+  <!-- Glimpses of Marian & Why Choose Marian -->
+  <section id="about-marian" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Glimpses of Marian College Kuttikkanam</h2>
+        <p class="section-subtitle">A heritage of academic excellence located in the misty heights of Kuttikkanam hills, Kerala.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text glass-card">
+          <h3>Why Choose Marian College?</h3>
+          <p>Marian College Kuttikkanam (Autonomous) is accredited with NAAC A++ grade (with a CGPA of 3.71/4 in the fourth cycle), placing it among the top autonomous colleges in India. Reared in the serene climate of the high ranges, Marian provides an ideal environment for intellectual growth and personal character building.</p>
+          <ul class="marian-bullets">
+            <li><i class="fa-solid fa-circle-check text-accent"></i> <strong>Autonomous Status:</strong> Dynamic and updated curriculum aligning with rapid industry progress.</li>
+            <li><i class="fa-solid fa-circle-check text-accent"></i> <strong>A++ Grade Excellence:</strong> Recognizing supreme infrastructure, stellar academic records, and placements.</li>
+            <li><i class="fa-solid fa-circle-check text-accent"></i> <strong>Holistic Environment:</strong> Combining high-tech labs with green, misty, tranquil hills.</li>
+            <li><i class="fa-solid fa-circle-check text-accent"></i> <strong>Global Placement Record:</strong> Robust linkages with global software giants and multinational firms.</li>
+          </ul>
+          <a href="https://www.mariancollege.org/about.php" target="_blank" class="btn-text">Read More About Marian Legacy <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+        
+        <!-- Video Preview Card -->
+        <div class="about-media glass-card">
+          <div class="media-container">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop" alt="Marian College Building" class="about-img">
+            <a href="https://www.mariancollege.org" target="_blank" class="play-overlay-btn">
+              <i class="fa-solid fa-up-right-from-square"></i>
+              <span>Official Portal</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Instagram QR Code Card -->
+        <div class="about-instagram glass-card">
+          <div class="instagram-qr-container">
+            <img src="qr.jpeg" alt="Instagram QR Code" class="instagram-qr-img">
+            <div class="instagram-qr-info">
+              <h3>Scan @zenetrix_</h3>
+              <p>Scan the QR code or click below to follow our official class Instagram account for event updates and college stories.</p>
+              <a href="https://www.instagram.com/zenetrix_/" target="_blank" class="btn-primary btn-sm">
+                <i class="fa-brands fa-instagram"></i> Visit Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialities of BCA @ Marian College -->
+  <section id="bca-specialities" class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Specialities of BCA @ Marian College</h2>
+        <p class="section-subtitle">How our Computer Applications curriculum equips us to be tech leaders of tomorrow.</p>
+      </div>
+
+      <div class="specs-grid">
+        <!-- Spec 1 -->
+        <div class="spec-card glass-card">
+          <div class="spec-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3>Industry-Integrated Curriculum</h3>
+          <p>Focusing on modern computing paradigms including Cloud Computing, Devops, Python Full-Stack, and Data Analytics alongside foundational structures.</p>
+        </div>
+
+        <!-- Spec 2 -->
+        <div class="spec-card glass-card">
+          <div class="spec-icon">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h3>State-of-the-Art Computing Labs</h3>
+          <p>Access to modern, fully-equipped computer labs with high-speed internet, cloud instances, and virtualization servers for practical training.</p>
+        </div>
+
+        <!-- Spec 3 -->
+        <div class="spec-card glass-card">
+          <div class="spec-icon">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <h3>Professional Club Activities</h3>
+          <p>Active student chapters under ACM, Computer Society of India (CSI), and GDG facilitating workshops, bootcamps, and hackathons.</p>
+        </div>
+
+        <!-- Spec 4 -->
+        <div class="spec-card glass-card">
+          <div class="spec-icon">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <h3>Exceptional Placement Records</h3>
+          <p>Specialized placement assistance training, mock interviews, and regular campus recruitment drives by TCS, Infosys, Wipro, UST, and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Directory Section -->
+  <section id="students" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Class Roster | Zenetrix</h2>
+        <p class="section-subtitle">Explore the list of 60 talented minds in our second-year Bachelor of Computer Applications batch.</p>
+      </div>
+
+      <!-- Admin Tools Bar (Only visible when Admin Mode is active) -->
+      <div id="admin-tools-bar" class="filter-bar glass-card admin-only-btn" style="display: none; margin-bottom: 24px; border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.03); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-gold); font-size: 14px;">
+          <i class="fa-solid fa-database"></i> Database Admin Console
+        </div>
+        <div class="admin-tools-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button id="db-sync-local-btn" class="btn-secondary btn-sm" style="padding: 8px 16px; font-size: 13px; border-radius: 8px;" title="Push static data.js data to overwrite cloud database">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Overwrite Cloud with data.js
+          </button>
+          <button id="db-export-json-btn" class="btn-secondary btn-sm" style="padding: 8px 16px; font-size: 13px; border-radius: 8px;" title="Download database JSON backup file">
+            <i class="fa-solid fa-download"></i> Export JSON
+          </button>
+          <button id="db-import-json-btn" class="btn-secondary btn-sm" style="padding: 8px 16px; font-size: 13px; border-radius: 8px;" title="Upload and restore database from a JSON backup file">
+            <i class="fa-solid fa-upload"></i> Import JSON
+          </button>
+          <input type="file" id="db-import-file-input" accept=".json" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Search and Filter Bar -->
+      <div class="filter-bar glass-card">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="student-search-input" placeholder="Search by student name (e.g. Jerit, Alan)...">
+        </div>
+        <button id="add-student-btn" class="btn-primary btn-sm admin-only-btn" style="display: none;">
+          <i class="fa-solid fa-plus"></i> Add Student
+        </button>
+        <div class="results-count" id="results-count">
+          Showing 60 of 60 Students
+        </div>
+      </div>
+
+      <!-- Student Roster Grid -->
+      <div class="students-grid" id="students-grid">
+        <!-- Rendered Dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Members Section -->
+  <section id="faculty" class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Mentors & Faculty</h2>
+        <p class="section-subtitle">The dedicated academic leaders guiding Zenetrix towards technical and professional mastery.</p>
+        <button id="add-faculty-btn" class="btn-primary btn-sm admin-only-btn" style="display: none; margin: 16px auto 0 auto;">
+          <i class="fa-solid fa-plus"></i> Add Faculty Member
+        </button>
+      </div>
+
+      <div class="faculty-grid" id="faculty-grid">
+        <!-- Rendered Dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo & Video Gallery Section -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Zenetrix Moments</h2>
+        <p class="section-subtitle">A collection of glimpses capture across campus life, events, classrooms, and class tours.</p>
+      </div>
+
+      <!-- Gallery Subsections Tabs -->
+      <div class="gallery-tabs">
+        <button class="tab-btn active" data-category="all">All Glimpses</button>
+        <button class="tab-btn" data-category="campus">Campus Scenery</button>
+        <button class="tab-btn" data-category="classroom">Classroom & Labs</button>
+        <button class="tab-btn" data-category="events">Events & Festivals</button>
+        <button class="tab-btn" data-category="trips">Class Trips</button>
+      </div>
+
+      <div class="gallery-admin-controls" style="text-align: center; margin-bottom: 30px;">
+        <button id="add-media-btn" class="btn-primary btn-sm admin-only-btn" style="display: none;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Add Photo/Video
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Rendered Dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates and Achievements Section -->
+  <section id="certificates" class="section alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Certifications & Accolades</h2>
+        <p class="section-subtitle">Qualifications, global badges, and honors earned by the Zenetrix students and faculty.</p>
+      </div>
+
+      <!-- Certs Filter Buttons -->
+      <div class="certs-filter">
+        <button class="certs-btn active" data-filter="all">All Certificates</button>
+        <button class="certs-btn" data-filter="student">Student Achievements</button>
+        <button class="certs-btn" data-filter="faculty">Faculty Qualifications</button>
+      </div>
+
+      <div class="certs-grid" id="certs-grid">
+        <!-- Rendered Dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Media Viewer Modal -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <div class="lightbox-content-container">
+      <div id="lightbox-media-box">
+        <!-- Image or Video tag will be loaded here -->
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- CRUD Form Modal (Add / Edit Student or Faculty) -->
+  <div id="crud-modal" class="crud-modal">
+    <div class="crud-modal-content glass-card">
+      <span class="crud-close" id="crud-close">&times;</span>
+      <h2 id="crud-title">Edit Record</h2>
+      <form id="crud-form">
+        <!-- Hidden Inputs for type and ID -->
+        <input type="hidden" id="form-record-type" value="">
+        <input type="hidden" id="form-record-id" value="">
+        
+        <div class="form-group">
+          <label for="form-name">Name</label>
+          <input type="text" id="form-name" required placeholder="Enter Name">
+        </div>
+        
+        <!-- Student-specific fields -->
+        <div id="student-fields">
+          <div class="form-group">
+            <label for="form-student-role">Custom Role (Optional)</label>
+            <input type="text" id="form-student-role" placeholder="e.g. Technical Lead (Default is Student)">
+          </div>
+          <div class="form-group">
+            <label for="form-linkedin">LinkedIn URL</label>
+            <input type="url" id="form-linkedin" placeholder="e.g. https://www.linkedin.com/in/username">
+          </div>
+        </div>
+        
+        <!-- Faculty-specific fields -->
+        <div id="faculty-fields" style="display: none;">
+          <div class="form-group">
+            <label for="form-faculty-role">Designation</label>
+            <input type="text" id="form-faculty-role" placeholder="e.g. Assistant Professor">
+          </div>
+          <div class="form-group">
+            <label for="form-qualification">Qualification</label>
+            <input type="text" id="form-qualification" placeholder="e.g. MCA, Ph.D.">
+          </div>
+          <div class="form-group">
+            <label for="form-specialization">Specialization</label>
+            <input type="text" id="form-specialization" placeholder="e.g. Cloud Computing">
+          </div>
+          <div class="form-group">
+            <label for="form-desc">Brief Description</label>
+            <textarea id="form-desc" rows="3" placeholder="Enter brief bio/description"></textarea>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="btn-save-record">Save Changes</button>
+          <button type="button" class="btn-secondary" id="btn-cancel-record">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Gallery CRUD Modal (Add Media) -->
+  <div id="gallery-crud-modal" class="crud-modal">
+    <div class="crud-modal-content glass-card">
+      <span class="crud-close" id="gallery-crud-close">&times;</span>
+      <h2>Add Gallery Media</h2>
+      <form id="gallery-crud-form">
+        <div class="form-group">
+          <label for="gallery-form-category">Category</label>
+          <select id="gallery-form-category" required style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 16px; color: var(--text-primary); outline: none;">
+            <option value="campus" style="background: #0f172a;">Campus Scenery</option>
+            <option value="classroom" style="background: #0f172a;">Classroom & Labs</option>
+            <option value="events" style="background: #0f172a;">Events & Festivals</option>
+            <option value="trips" style="background: #0f172a;">Class Trips</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gallery-form-type">Media Type</label>
+          <select id="gallery-form-type" required style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 16px; color: var(--text-primary); outline: none;">
+            <option value="image" style="background: #0f172a;">Image</option>
+            <option value="video" style="background: #0f172a;">Video (URL only)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="gallery-source-group">
+          <label for="gallery-form-source">Source</label>
+          <select id="gallery-form-source" style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 16px; color: var(--text-primary); outline: none;">
+            <option value="file" style="background: #0f172a;">Upload Image File</option>
+            <option value="url" style="background: #0f172a;">Paste Web URL</option>
+          </select>
+        </div>
+
+        <!-- File Input block -->
+        <div class="form-group" id="gallery-file-input-group">
+          <label for="gallery-form-file">Choose Image File (Max 1MB)</label>
+          <input type="file" id="gallery-form-file" accept="image/*" style="padding: 8px 16px;">
+        </div>
+
+        <!-- URL Input block -->
+        <div class="form-group" id="gallery-url-input-group" style="display: none;">
+          <label for="gallery-form-url">Media Web URL</label>
+          <input type="url" id="gallery-form-url" placeholder="https://example.com/image.jpg or video.mp4">
+        </div>
+
+        <div class="form-group">
+          <label for="gallery-form-title">Title</label>
+          <input type="text" id="gallery-form-title" required placeholder="e.g. Lab Programming Session">
+        </div>
+
+        <div class="form-group">
+          <label for="gallery-form-desc">Description</label>
+          <textarea id="gallery-form-desc" rows="3" required placeholder="Describe this moment..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="btn-save-gallery">Upload Media</button>
+          <button type="button" class="btn-secondary" id="btn-cancel-gallery">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audio Player Floating Bar (Visible once entering page) -->
+  <div class="audio-bar-fixed" id="audio-bar">
+    <div class="audio-track-info">
+      <i class="fa-solid fa-compact-disc disc-rotate"></i>
+      <div class="track-details">
+        <span class="track-title">Ambient Study Theme</span>
+        <span class="track-artist">Relaxing Lo-Fi Score</span>
+      </div>
+    </div>
+    <div class="audio-controls">
+      <button id="audio-btn-prev" class="audio-control-btn" title="Previous Track"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="audio-btn-play" class="audio-control-btn play-main" title="Play/Pause"><i class="fa-solid fa-play"></i></button>
+      <button id="audio-btn-next" class="audio-control-btn" title="Next Track"><i class="fa-solid fa-forward-step"></i></button>
+    </div>
+    <div class="audio-volume-panel">
+      <button id="audio-btn-mute" class="volume-btn" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+      <input type="range" id="audio-volume-slider" min="0" max="1" step="0.1" value="0.5" class="volume-slider">
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>ZENETRIX</h3>
+        <p>BCA Batch 2025 - 2029. Marian College Kuttikkanam (Autonomous). Striving for technological leadership through persistent collaboration, peer learning, and innovation.</p>
+        <div class="social-links">
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.instagram.com/zenetrix_/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about-marian">Why Marian</a></li>
+          <li><a href="#students">Students Directory</a></li>
+          <li><a href="#faculty">Mentors</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-college">
+        <h4>Institution</h4>
+        <p>Marian College Kuttikkanam (Autonomous)<br>Peermade P.O., Idukki District,<br>Kerala, India - 685531</p>
+        <a href="https://www.mariancollege.org" target="_blank" class="btn-primary btn-sm">
+          College Main Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Zenetrix BCA Marian College. Crafted with passion. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Audio Element -->
+  <audio id="bg-audio" loop>
+    <!-- Public domain royalty free ambient lo-fi music url -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Javascript scripts loaders -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
